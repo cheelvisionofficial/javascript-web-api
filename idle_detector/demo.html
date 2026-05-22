@@ -1,0 +1,31 @@
+<script>
+
+ async function dummyCode() {
+
+    if (!('IdleDetector' in window)) {
+        alert("IdleDetector API is not supported in this browser.");
+        return;
+    }
+
+    const state = await IdleDetector.requestPermission();
+
+    if(state!=='granted') {
+        alert('without giving permission u cannot proceed further');
+        return;
+    }
+
+    const detector = new IdleDetector();
+
+    detector.addEventListener('change', () => {
+        const { userState } = detector;
+        if (userState === 'idle') {
+            // logout wala code...
+        }
+    });
+
+    await detector.start({
+        threshold: 60000, // ms it should be greater or equal to 1 min
+    });
+ }
+
+</script>
